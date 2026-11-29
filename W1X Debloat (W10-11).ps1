@@ -1472,6 +1472,10 @@ Write-Host "Windows: NumLock on Startup [ENABLED]" -ForegroundColor Green
 
 Set-CopilotToContextMenu
 Write-Host "Windows: Co-Pilot [F23] remapped to Context Menu [UPDATED]" -ForegroundColor Green
+
+# Store the hardware (RTC) clock as UTC - stops the clock drifting when dual-booting Linux
+Set-Registry -Path "HKLM:\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" -Name "RealTimeIsUniversal" -Value 1 -Type DWord
+Write-Host "Windows: Hardware Clock set to UTC (RealTimeIsUniversal) [UPDATED]" -ForegroundColor Green
 <###################################### WINDOWS TWEAKS [END] ######################################>
 
 
