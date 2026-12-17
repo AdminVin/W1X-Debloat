@@ -1,5 +1,10 @@
 # W1X Debloat - Change Log
 
+## 2026-12-17 - v1.34
+- Added Windows: Windows Update no longer automatically restarts while a user is signed in (AUOptions = 4, NoAutoRebootWithLoggedOnUsers = 1).
+  - Updates still download and install automatically; the restart waits until you restart manually.
+  - A restart scheduled from an update notification still overrides this.
+
 ## 2026-11-23 - v1.33
 - Updated Applications: OneDrive removal.
   - Uninstalls machine-wide installs from Program Files (all users, including version-specific installers).

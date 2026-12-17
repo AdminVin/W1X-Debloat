@@ -1,7 +1,7 @@
-$SV = "1.33"
+$SV = "1.34"
 <#
 [>] Version
-Updated: 2026-11-23 - v1.33
+Updated: 2026-12-17 - v1.34
 Created: 2022-07-01 - v1.0
 Full Change Log located https://github.com/AdminVin/W1X-Debloat/blob/main/changelog.md #>
 
@@ -1375,6 +1375,12 @@ if ($RamInKB -ge 16000000) {
 # Source: https://www.elevenforum.com/t/turn-on-or-off-windows-update-delivery-optimization-in-windows-11.3136
 Set-Registry -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization' -Name 'DODownloadMode' -Value 0 -Type DWord
 Write-Host "Windows: Update Delivery Optimization - Direct Download [UPDATED]" -ForegroundColor Green
+
+# Windows Update - No automatic restart while a user is signed in (updates still download and install automatically)
+# Source: https://learn.microsoft.com/en-us/windows/deployment/update/waas-restart
+Set-Registry -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name 'AUOptions' -Value 4 -Type DWord
+Set-Registry -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name 'NoAutoRebootWithLoggedOnUsers' -Value 1 -Type DWord
+Write-Host "Windows: Update - Auto Restart with Signed-In Users [DISABLED]" -ForegroundColor Green
 
 # Windows > Display 'Ease cursor Movement between displays'
 Set-Registry -Path 'HKCU:\Control Panel\Cursors' -Name 'CursorDeadzoneJumpingSetting' -Value 0 -Type DWord
